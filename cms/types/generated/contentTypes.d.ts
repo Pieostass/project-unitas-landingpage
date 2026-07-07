@@ -468,6 +468,7 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     logo: Schema.Attribute.Media<'images' | 'files'>;
+    partner_logos: Schema.Attribute.Media<'images', true>;
     publishedAt: Schema.Attribute.DateTime;
     service1_icon: Schema.Attribute.Media<'images' | 'files'>;
     service2_icon: Schema.Attribute.Media<'images' | 'files'>;

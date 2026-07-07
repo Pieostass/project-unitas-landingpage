@@ -227,6 +227,29 @@ export default function Home() {
     { name: 'Robusta', segment: 'Đào Tạo & Tư Vấn Công Nghệ (Đơn vị thành viên)' }
   ];
 
+  const defaultPartners = [
+    { name: 'NEXSAN', logo: null },
+    { name: 'DDN', logo: null },
+    { name: 'TINTRI', logo: null },
+    { name: 'MINIO', logo: null },
+    { name: 'KELA', logo: null },
+    { name: 'ULTRA RED', logo: null },
+    { name: 'SAFOUS', logo: null },
+  ];
+
+  const partnersList = (cmsData && cmsData.partner_logos)
+    ? (Array.isArray(cmsData.partner_logos) 
+        ? cmsData.partner_logos 
+        : (cmsData.partner_logos.data || [])
+      ).map((item: any) => {
+        const attrs = item.attributes || item;
+        return {
+          name: attrs.alternativeText || attrs.caption || attrs.name || 'Partner',
+          logo: getImageUrl(item, '')
+        };
+      })
+    : defaultPartners;
+
   const searchResults = brandSearch.trim()
     ? brandDatabase.filter(b => b.name.toLowerCase().includes(brandSearch.toLowerCase()))
     : [];
@@ -436,25 +459,37 @@ export default function Home() {
       {/* INFINITE PARTNERS LOGO MARQUEE */}
       <section className="overflow-hidden w-full relative z-10 py-8 bg-slate-955/60 border-y border-slate-800/80 backdrop-blur-md">
         <div className="animate-marquee-scroll flex gap-20 items-center">
-          <span className="text-2xl font-black text-slate-400 tracking-wider">NEXSAN</span>
-          <span className="text-2xl font-black text-slate-400 tracking-wider flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-[#f37021]"></span> ddn
-          </span>
-          <span className="text-2xl font-bold text-slate-300 tracking-wide">Tintri</span>
-          <span className="text-2xl font-black text-[#e42127]/90 tracking-widest">MINIO</span>
-          <span className="text-2xl font-bold text-slate-300 tracking-wide">KELA <span className="text-[#e42127]">{"}"}</span></span>
-          <span className="text-2xl font-black text-slate-550 tracking-wider">ULTRA RED</span>
-          <span className="text-2xl font-bold text-slate-300 tracking-wide">SAFOUS</span>
+          {/* Group 1 */}
+          {partnersList.map((partner: any, idx: number) => (
+            <div key={`p1-${idx}`} className="flex items-center gap-3">
+              {partner.logo ? (
+                <img 
+                  src={partner.logo} 
+                  alt={partner.name} 
+                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition" 
+                />
+              ) : (
+                <span className="w-4 h-4 rounded-full bg-[#f37021] flex-shrink-0"></span>
+              )}
+              <span className="text-2xl font-black text-slate-350 tracking-wider uppercase whitespace-nowrap">{partner.name}</span>
+            </div>
+          ))}
 
-          <span className="text-2xl font-black text-slate-400 tracking-wider">NEXSAN</span>
-          <span className="text-2xl font-black text-slate-400 tracking-wider flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-[#f37021]"></span> ddn
-          </span>
-          <span className="text-2xl font-bold text-slate-300 tracking-wide">Tintri</span>
-          <span className="text-2xl font-black text-[#e42127]/90 tracking-widest">MINIO</span>
-          <span className="text-2xl font-bold text-slate-300 tracking-wide">KELA <span className="text-[#e42127]">{"}"}</span></span>
-          <span className="text-2xl font-black text-slate-555 tracking-wider">ULTRA RED</span>
-          <span className="text-2xl font-bold text-slate-300 tracking-wide">SAFOUS</span>
+          {/* Group 2 (Duplicate for seamless loop) */}
+          {partnersList.map((partner: any, idx: number) => (
+            <div key={`p2-${idx}`} className="flex items-center gap-3">
+              {partner.logo ? (
+                <img 
+                  src={partner.logo} 
+                  alt={partner.name} 
+                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition" 
+                />
+              ) : (
+                <span className="w-4 h-4 rounded-full bg-[#f37021] flex-shrink-0"></span>
+              )}
+              <span className="text-2xl font-black text-slate-350 tracking-wider uppercase whitespace-nowrap">{partner.name}</span>
+            </div>
+          ))}
         </div>
       </section>
 
