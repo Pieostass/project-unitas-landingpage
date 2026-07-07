@@ -491,7 +491,7 @@ export default function Home() {
                 <img
                   src={partner.logo}
                   alt={partner.name}
-                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition"
+                  className="h-8 w-auto object-contain max-w-[120px] opacity-80 hover:opacity-100 transition"
                 />
               ) : (
                 <span className="w-4 h-4 rounded-full bg-[#f37021] flex-shrink-0"></span>
@@ -507,7 +507,7 @@ export default function Home() {
                 <img
                   src={partner.logo}
                   alt={partner.name}
-                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition"
+                  className="h-8 w-auto object-contain max-w-[120px] opacity-80 hover:opacity-100 transition"
                 />
               ) : (
                 <span className="w-4 h-4 rounded-full bg-[#f37021] flex-shrink-0"></span>
