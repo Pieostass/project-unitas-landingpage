@@ -31,9 +31,10 @@ export class AiService {
           `1. Giải pháp bảo vệ dữ liệu **Commvault**.\n` +
           `2. Lưu trữ sao lưu phân tầng **ExaGrid** chống Ransomware.\n` +
           `3. Hệ siêu hội tụ **VergeOS** thay thế VMware tiết kiệm chi phí.\n` +
-          `4. Đơn vị đào tạo công nghệ **Robusta**.\n` +
-          `5. Mã số thuế, địa chỉ văn phòng, hotline liên hệ của UNITAS.\n\n` +
-          `Bạn muốn tìm hiểu giải pháp nào ạ?`
+          `4. Các giải pháp bảo mật chuyên sâu: **Safous (ZTNA)**, **ThreatDown**, **Cyabra**, **F-Secure**, **Quokka**...\n` +
+          `5. Thiết bị lưu trữ hiệu năng cao: **DDN (cho AI)**, **Tintri**, **MinIO**, **Nexsan**...\n` +
+          `6. Liên hệ, địa chỉ văn phòng, tuyển dụng hoặc đăng ký làm đối tác.\n\n` +
+          `Bạn muốn tìm hiểu thông tin nào ạ?`
       };
     }
 
@@ -67,6 +68,114 @@ export class AiService {
           `• **Độ trễ bằng 0**: Kiến trúc lưu trữ ảo hóa tối ưu tận dụng tối đa RAM và NVMe cho hiệu năng cực cao.\n` +
           `• **Tích hợp Disaster Recovery**: Sao chép và dự phòng khôi phục nóng thảm họa tích hợp sẵn mà không cần mua thêm phần mềm bên thứ 3.\n\n` +
           `UNITAS hỗ trợ kiểm thử PoC VergeOS miễn phí cho các doanh nghiệp đang tìm kiếm giải pháp chuyển đổi thay thế VMware.`
+      };
+    }
+
+    // SAFOUS / ZTNA / ZERO TRUST / VPN
+    if (this.containsAny(text, ['safous', 'ztna', 'zero trust', 'vpn'])) {
+      return {
+        reply: `**Safous** cung cấp giải pháp truy cập mạng không tin cậy (Zero Trust Network Access - ZTNA) bảo mật tối tân thay thế VPN truyền thống:\n\n` +
+          `• **Bảo mật truy cập từ xa**: Chỉ cấp quyền truy cập tối thiểu (least privilege) cho nhân viên và bên thứ ba theo ngữ cảnh.\n` +
+          `• **Ẩn hạ tầng**: Ẩn hoàn toàn các cổng kết nối ứng dụng nội bộ khỏi mạng internet công cộng để hacker không thể quét quét tìm lỗi.\n` +
+          `• **Giám sát hoạt động**: Ghi chép và kiểm toán toàn bộ phiên làm việc của người dùng trong thời gian thực.`
+      };
+    }
+
+    // THREATDOWN / MALWAREBYTES / EDR / MDR
+    if (this.containsAny(text, ['threatdown', 'malwarebytes', 'edr', 'mdr', 'diet virus'])) {
+      return {
+        reply: `**ThreatDown (bởi Malwarebytes)** mang lại nền tảng bảo vệ điểm cuối (Endpoint Protection) tích hợp tối ưu cho doanh nghiệp:\n\n` +
+          `• **EDR & MDR**: Giám sát, phát hiện và phản ứng tự động trước các hành vi tấn công mã độc, ransomware ngay tại thiết bị đầu cuối.\n` +
+          `• **Quản lý lỗ hổng (Vulnerability Assessment)**: Quét rà lỗ hổng phần cứng và phần mềm hệ thống để vá lỗi kịp thời.\n` +
+          `• **Triệt tiêu mã độc**: Công nghệ độc quyền dọn dẹp triệt để dấu vết mã độc mà các trình diệt virus thông thường bỏ sót.`
+      };
+    }
+
+    // CYABRA / TIN GIA / FACT CHECK / DISINFORMATION
+    if (this.containsAny(text, ['cyabra', 'tin gia', 'disinformation', 'truyen thong', 'fake news'])) {
+      return {
+        reply: `**Cyabra** là nền tảng AI phân tích thông tin truyền thông mạng xã hội hàng đầu thế giới:\n\n` +
+          `• **Phát hiện bot và tin giả**: Nhận diện các tài khoản ảo, chiến dịch điều hướng dư luận xã hội và lan truyền thông tin sai lệch.\n` +
+          `• **Bảo vệ thương hiệu**: Cảnh báo sớm các cuộc tấn công bôi nhọ danh tiếng doanh nghiệp trên không gian mạng.\n` +
+          `• **Báo cáo trực quan**: Cung cấp phân tích chi tiết về mức độ ảnh hưởng và nguồn gốc của các chiến dịch tin giả.`
+      };
+    }
+
+    // OTHER SECURITY: F-SECURE / QUOKKA / SLING / KELA / ULTRA RED
+    if (this.containsAny(text, ['f-secure', 'fsecure', 'quokka', 'app di dong', 'sling', 'supply chain', 'chuoi cung ung', 'kela', 'ultra red'])) {
+      return {
+        reply: `UNITAS phân phối đa dạng các giải pháp bảo mật cao cấp khác:\n\n` +
+          `• **F-Secure**: Bảo mật điểm cuối, bảo vệ máy chủ và hòm thư đám mây doanh nghiệp.\n` +
+          `• **Quokka (Kryptowire)**: Đánh giá an ninh ứng dụng di động (Mobile App Security Testing) chuyên sâu.\n` +
+          `• **Sling**: Đánh giá và quản trị rủi ro an ninh mạng của chuỗi cung ứng (Supply Chain Risk Management).\n` +
+          `• **Ultra Red & Kela**: Quản lý bề mặt tấn công (EASM) và tình báo an ninh mạng (Cyber Threat Intelligence).`
+      };
+    }
+
+    // DDN / AI STORAGE / HIGH PERFORMANCE / HPC / SIEU MAY TINH
+    if (this.containsAny(text, ['ddn', 'datadirect', 'ai storage', 'hpc', 'sieu may tinh', 'hieu nang cao'])) {
+      return {
+        reply: `**DDN (DataDirect Networks)** là giải pháp lưu trữ dữ liệu hiệu năng cao hàng đầu thế giới chuyên dụng cho AI, Deep Learning và Siêu máy tính (HPC):\n\n` +
+          `• **Hiệu năng cực đại**: Băng thông lên tới hàng TB/s giúp cung cấp dữ liệu tức thì cho hệ thống GPU NVIDIA nhằm tối ưu hóa thời gian train mô hình AI.\n` +
+          `• **Kiến trúc tối ưu**: Tích hợp hoàn hảo với các siêu máy tính AI thế hệ mới nhất của doanh nghiệp và viện nghiên cứu.`
+      };
+    }
+
+    // MINIO / OBJECT STORAGE / S3
+    if (this.containsAny(text, ['minio', 'object storage', 's3 compatibility', 'luu tru doi tuong'])) {
+      return {
+        reply: `**MinIO** là hệ thống lưu trữ đối tượng (Object Storage) mã nguồn mở đạt hiệu năng cao nhất hiện nay, tương thích 100% chuẩn AWS S3:\n\n` +
+          `• **Cloud Native**: Thiết kế tối ưu chạy trên môi trường Kubernetes để phục vụ các ứng dụng hiện đại.\n` +
+          `• **Tốc độ đọc ghi vượt trội**: Thích hợp làm kho lưu trữ dữ liệu lớn (Data Lake), backup dữ liệu hoặc hạ tầng lưu trữ cho AI.`
+      };
+    }
+
+    // TINTRI / NEXSAN
+    if (this.containsAny(text, ['tintri', 'nexsan', 'vm-store'])) {
+      return {
+        reply: `UNITAS cung cấp các dòng lưu trữ chuyên dụng của Tintri và Nexsan:\n\n` +
+          `• **Tintri (VM-store)**: Hệ thống lưu trữ thông minh tự động tối ưu hóa tài nguyên cho từng máy ảo (Virtual Machine) độc lập mà không cần phân chia LUN hay Volume phức tạp.\n` +
+          `• **Nexsan**: Thiết bị SAN/NAS storage doanh nghiệp siêu bền bỉ, tiết kiệm điện năng và tối ưu chi phí lưu kho dài hạn.`
+      };
+    }
+
+    // COMPANY INFO & VISION / UNITAS LA GI
+    if (this.containsAny(text, ['unitas la gi', 'gioi thieu', 'tam nhin', 'su menh', 'cong ty nao'])) {
+      return {
+        reply: `**Công ty TNHH Công nghệ và Thương mại UNITAS Việt Nam** (thành lập năm 2017) là Nhà phân phối giá trị gia tăng (Value-Added Distributor - VAD) hàng đầu tại Việt Nam.\n\n` +
+          `• **Sứ mệnh**: Mang các công nghệ đột phá, tiên tiến nhất thế giới về bảo mật, ảo hóa và lưu trữ phục vụ doanh nghiệp Việt Nam.\n` +
+          `• **Giá trị gia tăng**: Không chỉ bán bản quyền, UNITAS cung cấp dịch vụ kỹ thuật chuyên nghiệp bao gồm tư vấn thiết kế giải pháp, triển khai lắp đặt tại chỗ, đào tạo chuyển giao công nghệ và hỗ trợ kỹ thuật 24/7.`
+      };
+    }
+
+    // SUPPORT / BAO HANH / KY THUAT / SLA
+    if (this.containsAny(text, ['bao hanh', 'ho tro', 'support', 'ky thuat', '24/7', 'khac phuc su co'])) {
+      return {
+        reply: `UNITAS cam kết hỗ trợ kỹ thuật tiêu chuẩn quốc tế cho các giải pháp phân phối:\n\n` +
+          `• **Hỗ trợ 24/7/365**: Đội ngũ kỹ sư hệ thống đạt chứng chỉ cao nhất của hãng sẵn sàng trực tuyến và xử lý tại chỗ khi có sự cố khẩn cấp.\n` +
+          `• **Chính sách bảo hành**: Bảo hành chính hãng cho các thiết bị phần cứng ExaGrid, DDN, Tintri, Nexsan tại Việt Nam.\n` +
+          `• Bạn có thể gửi yêu cầu hỗ trợ qua Hotline **${this.knowledgeBase.hotline}** hoặc gửi form để đặt lịch hẹn kỹ sư.`
+      };
+    }
+
+    // PARTNER / RESELLER / SI / DAILY
+    if (this.containsAny(text, ['doi tac', 'reseller', 'si', 'lam dai ly', 'chinh sach doi tac', 'si/reseller'])) {
+      return {
+        reply: `UNITAS luôn mở rộng hợp tác cùng các đơn vị Tích hợp hệ thống (SI), Đại lý kinh doanh (Reseller) và nhà cung cấp dịch vụ (MSP/MSSP):\n\n` +
+          `• **Chính sách hỗ trợ đại lý**: Bảo vệ cơ hội dự án (Deal Registration), hỗ trợ kỹ thuật làm hồ sơ thầu, cung cấp thiết bị demo PoC miễn phí.\n` +
+          `• **Đào tạo đại lý**: Phối hợp cùng Robusta tổ chức đào tạo và thi chứng chỉ kỹ thuật chính hãng.\n` +
+          `• Bạn hãy gửi thông tin đăng ký đối tác qua Form liên hệ của trang web này để bộ phận phát triển đại lý liên hệ lại.`
+      };
+    }
+
+    // RECRUITING / TYEN DUNG / VIEC LAM / CAREER
+    if (this.containsAny(text, ['tuyen dung', 'tim viec', 'job', 'career', 'tuyen ky su', 'lam viec'])) {
+      return {
+        reply: `UNITAS Việt Nam luôn chào đón các tài năng công nghệ tham gia đội ngũ! Chúng tôi thường xuyên tuyển dụng các vị trí:\n\n` +
+          `1. **Kỹ sư hệ thống (System Engineer / Presales)**: Chuyên môn về Backup (Commvault), ảo hóa (VMware/VergeOS) hoặc bảo mật mạng.\n` +
+          `2. **Chuyên viên kinh doanh (Account Manager / Channel Sales)**: Phát triển mạng lưới khách hàng doanh nghiệp và đối tác đại lý.\n` +
+          `• **Quyền lợi**: Môi trường làm việc năng động, đào tạo cấp chứng chỉ quốc tế, lương thưởng cạnh tranh.\n` +
+          `• Hãy gửi CV của bạn về email liên hệ trên website unitas.vn hoặc gọi điện cho hotline nhân sự để ứng tuyển.`
       };
     }
 
@@ -112,9 +221,11 @@ export class AiService {
     return {
       reply: `Cảm ơn bạn đã nhắn tin cho trợ lý AI của UNITAS. Tôi chưa hiểu rõ câu hỏi về "${message}".\n\n` +
         `Bạn có thể tham khảo một số chủ đề chính:\n` +
-        `• Nhập **"ExaGrid"** hoặc **"Commvault"** để xem chi tiết tính năng sao lưu an toàn.\n` +
-        `• Nhập **"VergeOS"** để xem giải pháp thay thế VMware ảo hóa.\n` +
-        `• Nhập **"Địa chỉ"** hoặc **"Hotline"** để lấy thông tin liên lạc chính thức.`
+        `• Nhập **"ExaGrid"** hoặc **"Commvault"** để xem tính năng sao lưu.\n` +
+        `• Nhập **"VergeOS"** để xem ảo hóa HCI thay thế VMware.\n` +
+        `• Nhập **"Safous"** hoặc **"ThreatDown"** để xem giải pháp bảo mật.\n` +
+        `• Nhập **"DDN"** hoặc **"MinIO"** để xem giải pháp lưu trữ hiệu năng cao.\n` +
+        `• Nhập **"Hỗ trợ kỹ thuật"**, **"Địa chỉ"** hoặc **"Tuyển dụng"** để lấy thông tin.`
     };
   }
 
