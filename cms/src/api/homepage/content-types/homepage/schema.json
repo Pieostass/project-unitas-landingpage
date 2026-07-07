@@ -1,0 +1,67 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage",
+    "description": "Configurable images and assets for the UNITAS landing page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images", "files"]
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "testimonialsImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "contactImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "founder1_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "founder2_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "founder3_image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "service1_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service2_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service3_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service4_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service5_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service6_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service7_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service8_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
+    "service9_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] }
+  }
+}

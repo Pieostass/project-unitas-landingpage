@@ -1,0 +1,23 @@
+{
+  "name": "enterprise-solution-hub",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "cms"
+  ],
+  "scripts": {
+    "frontend:dev": "npm run dev --workspace=frontend",
+    "backend:dev": "npm run start:dev --workspace=backend",
+    "cms:dev": "npm run develop --workspace=cms",
+    "dev": "concurrently \"npm run frontend:dev\" \"npm run backend:dev\" \"npm run cms:dev\"",
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  }
+}

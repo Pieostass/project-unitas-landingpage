@@ -1,0 +1,25 @@
+# Node dependencies
+**/node_modules/
+
+# Next.js build output
+**/.next/
+**/out/
+
+# NestJS build output
+**/dist/
+
+# Strapi build and temp files
+**/build/
+**/.tmp/
+**/*.db
+**/*.db-journal
+
+# Environment variables & local databases
+.env
+**/.env
+**/*.log
+**/leads.json
+
+# OS files
+.DS_Store
+Thumbs.db
