@@ -5,11 +5,17 @@ import React, { useState, useEffect } from 'react';
 // Image URL helper to support Strapi relative URLs
 const getImageUrl = (mediaField: any, fallback: string) => {
   if (!mediaField) return fallback;
-  const url = mediaField.url ||
-    mediaField.data?.url ||
-    mediaField.data?.attributes?.url;
+  const url = mediaField.url || 
+              mediaField.attributes?.url ||
+              mediaField.data?.url || 
+              mediaField.data?.attributes?.url;
   if (!url) return fallback;
-  return url.startsWith('/') ? `http://localhost:1337${url}` : url;
+  if (url.startsWith('/')) {
+    const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
+    const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+    return `${cleanBaseUrl}${url}`;
+  }
+  return url;
 };
 
 export default function Home() {
@@ -238,16 +244,23 @@ export default function Home() {
   ];
 
   const partnersList = (cmsData && cmsData.partner_logos)
-    ? (Array.isArray(cmsData.partner_logos) 
-        ? cmsData.partner_logos 
-        : (cmsData.partner_logos.data || [])
-      ).map((item: any) => {
-        const attrs = item.attributes || item;
-        return {
-          name: attrs.alternativeText || attrs.caption || attrs.name || 'Partner',
-          logo: getImageUrl(item, '')
-        };
-      })
+    ? (Array.isArray(cmsData.partner_logos)
+      ? cmsData.partner_logos
+      : (cmsData.partner_logos.data || [])
+    ).map((item: any) => {
+      const attrs = item.attributes || item;
+      
+      // Clean name: strip file extension and parentheses (e.g., ODF (1).PNG -> ODF)
+      const rawName = attrs.alternativeText || attrs.caption || attrs.name || 'Partner';
+      let cleanName = rawName.replace(/\.[^/.]+$/, ""); // strip extension
+      cleanName = cleanName.replace(/\s*\(\d+\)\s*/g, ""); // strip (1), (2), etc.
+      cleanName = cleanName.trim();
+
+      return {
+        name: cleanName || 'Partner',
+        logo: getImageUrl(item, '')
+      };
+    })
     : defaultPartners;
 
   const searchResults = brandSearch.trim()
@@ -326,10 +339,10 @@ export default function Home() {
           )}
           <div className="flex flex-col">
             <span className="font-extrabold text-base tracking-wider uppercase text-white font-sans leading-none">
-              UNITAS VIETNAM
+
             </span>
             <span className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase mt-0.5 leading-none">
-              Value-Added Distributor
+
             </span>
           </div>
         </div>
@@ -463,10 +476,10 @@ export default function Home() {
           {partnersList.map((partner: any, idx: number) => (
             <div key={`p1-${idx}`} className="flex items-center gap-3">
               {partner.logo ? (
-                <img 
-                  src={partner.logo} 
-                  alt={partner.name} 
-                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition" 
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition"
                 />
               ) : (
                 <span className="w-4 h-4 rounded-full bg-[#f37021] flex-shrink-0"></span>
@@ -479,10 +492,10 @@ export default function Home() {
           {partnersList.map((partner: any, idx: number) => (
             <div key={`p2-${idx}`} className="flex items-center gap-3">
               {partner.logo ? (
-                <img 
-                  src={partner.logo} 
-                  alt={partner.name} 
-                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition" 
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className="h-8 w-auto object-contain max-w-[120px] brightness-0 invert opacity-80 hover:opacity-100 transition"
                 />
               ) : (
                 <span className="w-4 h-4 rounded-full bg-[#f37021] flex-shrink-0"></span>
