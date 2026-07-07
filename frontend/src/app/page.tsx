@@ -45,10 +45,14 @@ export default function Home() {
   const [chatInput, setChatInput] = useState('');
 
   // Fetch Homepage Configurations from Strapi CMS on Mount
+  const [partners, setPartners] = useState<any[]>([]);
+
   useEffect(() => {
     const fetchCmsData = async () => {
       try {
-        const res = await fetch('http://localhost:1337/api/homepage?populate=*');
+        const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
+        const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+        const res = await fetch(`${cleanBaseUrl}/api/homepage?populate=*`);
         if (res.ok) {
           const json = await res.json();
           if (json && json.data) {
@@ -60,7 +64,25 @@ export default function Home() {
         console.warn('Strapi CMS offline or unauthorized, using local static assets:', err);
       }
     };
+
+    const fetchPartners = async () => {
+      try {
+        const baseUrl = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
+        const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+        const res = await fetch(`${cleanBaseUrl}/api/partners?populate=*`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.data) {
+            setPartners(json.data);
+          }
+        }
+      } catch (err) {
+        console.warn('Strapi partners API offline or unauthorized:', err);
+      }
+    };
+
     fetchCmsData();
+    fetchPartners();
   }, []);
 
   // HTML5 Canvas Interactive Constellation Background Animation
@@ -243,24 +265,14 @@ export default function Home() {
     { name: 'SAFOUS', logo: null },
   ];
 
-  const partnersList = (cmsData && cmsData.partner_logos)
-    ? (Array.isArray(cmsData.partner_logos)
-      ? cmsData.partner_logos
-      : (cmsData.partner_logos.data || [])
-    ).map((item: any) => {
-      const attrs = item.attributes || item;
-      
-      // Clean name: strip file extension and parentheses (e.g., ODF (1).PNG -> ODF)
-      const rawName = attrs.alternativeText || attrs.caption || attrs.name || 'Partner';
-      let cleanName = rawName.replace(/\.[^/.]+$/, ""); // strip extension
-      cleanName = cleanName.replace(/\s*\(\d+\)\s*/g, ""); // strip (1), (2), etc.
-      cleanName = cleanName.trim();
-
-      return {
-        name: cleanName || 'Partner',
-        logo: getImageUrl(item, '')
-      };
-    })
+  const partnersList = (partners && partners.length > 0)
+    ? partners.map((item: any) => {
+        const attrs = item.attributes || item;
+        return {
+          name: attrs.name || 'Partner',
+          logo: getImageUrl(attrs.logo, '')
+        };
+      })
     : defaultPartners;
 
   const searchResults = brandSearch.trim()

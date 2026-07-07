@@ -62,12 +62,6 @@
     "service6_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
     "service7_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
     "service8_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
-    "service9_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] },
-    "partner_logos": {
-      "type": "media",
-      "multiple": true,
-      "required": false,
-      "allowedTypes": ["images"]
-    }
+    "service9_icon": { "type": "media", "multiple": false, "allowedTypes": ["images", "files"] }
   }
 }
